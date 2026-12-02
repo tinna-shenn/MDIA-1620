@@ -42,18 +42,7 @@
 //                                                         ####
 //                                                          ##
 //
-// This is a template for your assignments and final project. You'll be setting up a stable and making
-// sure it runs smoothly.
-//
-// Please do not create a new file for each assignment!
-// Feel free to keep the headings (e.g.: "Variables"), but please delete any boilerplate
-// comments. E.g.: those seen on lines 58 - 68, for example. They are usually providing directions. 
-// (Your own comments, where necessary, are acceptable.)
-//
-// NOTE: UNLESS SPECIFIED, VARIABLE NAMING IS UP TO YOU. THERE SHOULD BE NO HARD-CODED
-// NUMBERS OR STRINGS WHERE VARIBALES WOULD BE PREFERRED.
-
-//------------------------- First day (Assignment 2) -------------------------//
+// ----------------------- First day (Assignment 2) -------------------------//
 
 // Horse Objects
 let jonathan = {
@@ -64,7 +53,10 @@ let jonathan = {
     monthlyRent: 500,
     isHorseInside: true,
     homeTown: "Coquitlam",
-    topSpeed: 88 // km/h
+    topSpeed: 88, // km/h
+    toggleLocation: function () {
+        this.isHorseInside = !this.isHorseInside;
+    }
 }
 
 let applePie = {
@@ -75,7 +67,10 @@ let applePie = {
     monthlyRent: 800,
     isHorseInside: false,
     homeTown: "Burnaby",
-    topSpeed: 70 // km/h
+    topSpeed: 70, // km/h
+    toggleLocation: function () {
+        this.isHorseInside = !this.isHorseInside;
+    }
 }
 
 let tinyTuna = {
@@ -86,7 +81,10 @@ let tinyTuna = {
     monthlyRent: 1000,
     isHorseInside: false,
     homeTown: "Surrey",
-    topSpeed: 76 // km/h
+    topSpeed: 76, // km/h
+    toggleLocation: function () {
+        this.isHorseInside = !this.isHorseInside;
+    }
 }
 
 
@@ -103,7 +101,10 @@ let timmyTurner = {
     monthlyRent: 1500,
     isHorseInside: true,
     homeTown: "California",
-    topSpeed: 60 ,// km/h
+    topSpeed: 60, // km/h
+    toggleLocation: function () {
+        this.isHorseInside = !this.isHorseInside;
+    }
 }
 horses.push(timmyTurner);
 
@@ -136,3 +137,65 @@ function getNickname(horse) {
 
 let horseNickname = getNickname(horses[0]);
 console.log(horseNickname);
+
+//------------------------- Day to day operations (Project) -------------------------//
+let treat = "Grass";
+
+// Find out if horse likes particular treat.
+for (const horse of horses) {
+    if (horse.favouriteTreat != treat){
+    console.log(`${horse.name} does not like this treat. ☹️`);
+    } else {
+        console.log(`${horse.name} likes this treat! 🥰`);
+        break;
+    }
+}
+
+// Horse Hometowns
+function logHorseHomeTown(horse) {
+        if (horse.homeTown === "California") {
+            console.log(`${horse.name} is a long way from home in ${horse.homeTown}.`);
+        } else {
+            console.log(`${horse.name} is from ${horse.homeTown}.`)
+        }
+    }
+
+for (const horse of horses) {
+logHorseHomeTown(horse);
+}
+
+// Feeding Horses!
+function logFeedHorses(horsesToFeed) {
+    for (const horse of horsesToFeed) {
+        if (!horse.isHorseInside) {
+            horse.isHorseInside = !horse.isHorseInside;
+            console.log(`${horse.name} has been called back inside for a treat!`);
+        } 
+        horse.isHungry = false;
+        console.log(`${horse.name} has been fed a treat 😎.`)
+    }
+}
+logFeedHorses(horses)
+
+// Moving Horses Outside/Bedtime
+function logMoveHorses(horsesToMove, isDark) {
+    for (const horse of horsesToMove) {
+        if (isDark && !horse.isHorseInside) {
+            horse.isHorseInside = true;
+            console.log(`${horse.name} has been called back inside for sleepy time 💤`);
+        } else if (!isDark && horse.isHorseInside) {
+            horse.isHorseInside = false;
+            console.log(`${horse.name} went outside to spend some time in the sun ☀️!`)
+        }
+    }
+}
+logMoveHorses([jonathan], false);
+logMoveHorses([timmyTurner], false);
+logMoveHorses(horses);
+logMoveHorses(horses, false);
+
+// BONUS
+console.log(`is ${jonathan.name} inside? ${jonathan.isHorseInside}`);
+jonathan.toggleLocation();
+console.log(`is ${jonathan.name} inside? ${jonathan.isHorseInside}`);
+
