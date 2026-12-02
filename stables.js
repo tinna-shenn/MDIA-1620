@@ -143,11 +143,11 @@ let treat = "Grass";
 
 // Find out if horse likes particular treat.
 for (const horse of horses) {
-    if (horse.favouriteTreat===treat){
-    console.log(`${horse.name} likes this treat! 🥰`);
-    break;
+    if (horse.favouriteTreat != treat){
+    console.log(`${horse.name} does not like this treat. ☹️`);
     } else {
-        console.log(`${horse.name} does not like this treat. ☹️`);
+        console.log(`${horse.name} likes this treat! 🥰`);
+        break;
     }
 }
 
@@ -168,7 +168,7 @@ logHorseHomeTown(horse);
 function logFeedHorses(horsesToFeed) {
     for (const horse of horsesToFeed) {
         if (!horse.isHorseInside) {
-            horse.isHorseInside = true;
+            horse.isHorseInside = !horse.isHorseInside;
             console.log(`${horse.name} has been called back inside for a treat!`);
         } 
         horse.isHungry = false;
